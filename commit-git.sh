@@ -91,7 +91,7 @@ else
   fi
 
   BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-  echo "→ Pushen naar origin/$BRANCH…"
+  echo "→ Pushen naar origin/$BRANCH..."
   git push origin "$BRANCH"
   echo "✅ Gepusht naar origin/$BRANCH."
 fi
@@ -111,7 +111,7 @@ if [ "$MAKE_RELEASE" -eq 1 ]; then
   else
     NEXT="v2.1"
   fi
-  echo "→ Release $NEXT aanmaken…"
+  echo "→ Release $NEXT aanmaken..."
   gh release create "$NEXT" --title "FordPass Token Grabber $NEXT" --generate-notes
   echo "✅ Release $NEXT aangemaakt."
 fi
