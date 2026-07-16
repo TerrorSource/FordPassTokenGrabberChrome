@@ -74,29 +74,30 @@ if [ -n "$LEAK" ]; then
   exit 1
 fi
 
-# ── 6. Commit + push ────────────────────────────────────────────────────────
+# ── 6. Commit ───────────────────────────────────────────────────────────────
 if git diff --cached --quiet; then
-  echo "✓ Geen wijzigingen t.o.v. de laatste commit — niets te doen."
+  echo "✓ Geen nieuwe wijzigingen om te committen."
 else
   MSG="${COMMIT_MSG:-update $(date '+%Y-%m-%d %H:%M')}"
   echo "→ Committen: \"$MSG\""
   git commit -q -m "$MSG"
-
-  if ! git remote get-url origin >/dev/null 2>&1; then
-    echo ""
-    echo "⚠️  Nog geen 'origin' remote ingesteld. Voeg 'm eenmalig toe en push:" >&2
-    echo "     git remote add origin git@github.com:TerrorSource/FordPassTokenGrabberChrome.git" >&2
-    echo "     git push -u origin main" >&2
-    exit 1
-  fi
-
-  BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-  echo "→ Pushen naar origin/$BRANCH..."
-  git push origin "$BRANCH"
-  echo "✅ Gepusht naar origin/$BRANCH."
 fi
 
-# ── 7. Optioneel: GitHub-release met automatische versie (vX.Y → vX.Y+1) ─────
+# ── 7. Push (altijd — ook als er niks nieuws was, om achterstand in te lopen) ─
+if ! git remote get-url origin >/dev/null 2>&1; then
+  echo ""
+  echo "⚠️  Nog geen 'origin' remote ingesteld. Voeg 'm eenmalig toe en push:" >&2
+  echo "     git remote add origin git@github.com:TerrorSource/FordPassTokenGrabberChrome.git" >&2
+  echo "     git push -u origin main" >&2
+  exit 1
+fi
+
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+echo "→ Pushen naar origin/$BRANCH..."
+git push -u origin "$BRANCH"
+echo "✅ origin/$BRANCH is bijgewerkt."
+
+# ── 8. Optioneel: GitHub-release met automatische versie (vX.Y → vX.Y+1) ─────
 if [ "$MAKE_RELEASE" -eq 1 ]; then
   if ! command -v gh >/dev/null 2>&1; then
     echo "⚠️  gh CLI niet gevonden — release overgeslagen. (brew install gh && gh auth login)"
