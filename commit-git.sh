@@ -13,7 +13,7 @@
 #                                      (vereist de gh CLI)
 #
 # Repo:  https://github.com/TerrorSource/FordPassTokenGrabberChrome
-# Deploy: laad de map v2.0/extension als "unpacked extension" in Chrome
+# Deploy: laad de map v2.0 als "unpacked extension" in Chrome
 #         (chrome://extensions → Developer mode → Load unpacked), of
 #         publiceer via de Chrome Web Store.
 # ============================================================================
@@ -117,4 +117,4 @@ if [ "$MAKE_RELEASE" -eq 1 ]; then
 fi
 
 echo ""
-echo "🖥  Daarna in Chrome:  chrome://extensions → Load unpacked → map v2.0/extension"
+echo "🖥  Daarna in Chrome:  chrome://extensions → Load unpacked → map v2.0"
