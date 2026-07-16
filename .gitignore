@@ -1,9 +1,0 @@
-.DS_Store
-node_modules/
-*.pem
-*.key
-*.p8
-.env
-.env.*
-.claude/
-*.log
