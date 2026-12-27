@@ -1,6 +1,6 @@
 # FordPass Token Grabber
 
-A minimal Chrome (Manifest V3) extension that captures the
+A minimal Chrome/Firefox (Manifest V3) extension that captures the
 `fordapp://userauthorized/?code=...` OAuth redirect produced by Ford's
 (Azure AD B2C) login flow — on **any** `login.ford.*` or `login.lincoln.*`
 domain — and shows the full URL in a copyable balloon.
@@ -24,11 +24,21 @@ custom-scheme navigation required.
 
 ## Install (unpacked)
 
+### Chome
 1. Download or clone this repository.
 2. Open `chrome://extensions`.
 3. Enable **Developer mode** (top-right).
 4. Click **Load unpacked** and select the **`extension/`** folder.
 5. (Optional, if you use a private/incognito window) open the extension's
+   details and enable **Allow in Incognito**.
+
+### Firefox
+1. Download or clone this repository.
+2. Open in Firefox `about:debugging`
+3. Select `This Firefox`
+4. Click `Load Temporary Add-on…`
+5. Click **Load unpacked** and select the **`manifest.json`** in v2.0 folder.
+6. (Optional, if you use a private/incognito window) open the extension's
    details and enable **Allow in Incognito**.
 
 ## Usage
